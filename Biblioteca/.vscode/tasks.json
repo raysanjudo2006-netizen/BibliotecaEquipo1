@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Maven: ejecutar la aplicación",
+            "type": "shell",
+            "command": "mvn javafx:run",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Maven: compilar",
+            "type": "shell",
+            "command": "mvn compile",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Maven: pruebas",
+            "type": "shell",
+            "command": "mvn test",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Maven: crear el .jar",
+            "type": "shell",
+            "command": "mvn package",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "PostgreSQL: crear la base vacía (solo la primera vez)",
+            "type": "shell",
+            "command": "psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f basedatos/00_crear_base.sql",
+            "problemMatcher": []
+        },
+        {
+            "label": "PostgreSQL: crear las tablas y cargar los datos de prueba",
+            "type": "shell",
+            "command": "psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -v ON_ERROR_STOP=1 -f basedatos/01_creacion.sql; psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -v ON_ERROR_STOP=1 -f basedatos/02_datos_prueba.sql",
+            "problemMatcher": []
+        },
+        {
+            "label": "PostgreSQL: ejecutar las consultas de reportes",
+            "type": "shell",
+            "command": "psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -f basedatos/03_consultas.sql",
+            "problemMatcher": []
+        }
+    ]
+}

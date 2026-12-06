@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Biblioteca Municipal" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="vista.Lanzador" />
+    <module name="biblioteca-municipal" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

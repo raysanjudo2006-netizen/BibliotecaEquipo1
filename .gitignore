@@ -1,0 +1,8 @@
+CLAUDE.md
+PLAN_*.md
+.claude/
+Biblioteca/config/db.properties
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store

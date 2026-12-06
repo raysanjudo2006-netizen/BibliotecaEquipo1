@@ -1,0 +1,3 @@
+db.url=jdbc:postgresql://127.0.0.1:5432/biblioteca_municipal
+db.usuario=postgres
+db.contrasena=escriba_aqui_su_contrasena

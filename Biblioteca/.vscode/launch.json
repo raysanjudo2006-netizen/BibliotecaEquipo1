@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Biblioteca Municipal (F5)",
+            "request": "launch",
+            "mainClass": "vista.Lanzador",
+            "cwd": "${workspaceFolder}",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED"
+        }
+    ]
+}
