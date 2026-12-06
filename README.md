@@ -1,5 +1,3 @@
-&lt;div align=&quot;center&quot;&gt;
-
 # 📚 Sistema de Préstamos de la Biblioteca Municipal
 
 **Aplicación de escritorio en Java 17 y JavaFX 21 para la gestión integral de catálogos, lectores, préstamos activos y reportes bibliotecarios, respaldada por una lista enlazada simple propia y persistencia en PostgreSQL.**
@@ -12,8 +10,6 @@
 
 *Proyecto de Curso · Ingeniería de Software II · Equipo 1 · Curso 2026–2027*
 *Universidad de Pinar del Río «Hermanos Saíz Montes de Oca» · Facultad de Ciencias Técnicas · Departamento de Informática*
-
-&lt;/div&gt;
 
 ---
 
