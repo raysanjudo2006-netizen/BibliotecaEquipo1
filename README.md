@@ -240,7 +240,7 @@ BIBLIOTECA_IT=1 mvn test
 │   └── pruebas/                 23 archivos de prueba JUnit 5 (datos, estructuras, modelo, servicio)
 └── Documentación/
     ├── Informe Completo Biblioteca.pdf   Informe completo de análisis, diseño, BD, código y pruebas
-    ├── Base de Datos/                    Scripts SQL, y documentación
+    ├── Base de Datos/                    Scripts SQL, DER.png, Modelo de Datos Fisico.png y documentación
     └── Modelo_EA/                        Modelo Enterprise Architect (.eap), scripts .ps1 y casos de prueba
 ```
 
