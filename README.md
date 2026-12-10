@@ -239,7 +239,7 @@ BIBLIOTECA_IT=1 mvn test
 └── documentación/
     ├── Informe Completo Biblioteca.docx  Informe completo de análisis, diseño, BD, código y pruebas
     ├── base_de_datos/                    Documentación Base de Datos.docx (normalización y esquema)
-    ├── diagramas/                        10 diagramas exportados (DER, MFD, físico, consultas, CU, clases y secuencias)
+    ├── diagramas/                        10 diagramas exportados (2 de CU, DER, físico PostgreSQL, consultas, 2 de clases y 3 de secuencia)
     └── modelo_ea/                        Modelo Enterprise Architect (Biblioteca_Equipo1.eap) y Casos de prueba préstamos.docx
 ```
 

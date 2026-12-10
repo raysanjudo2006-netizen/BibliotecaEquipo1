@@ -32,19 +32,19 @@
         {
             "label": "PostgreSQL: crear la base vacía (solo la primera vez)",
             "type": "shell",
-            "command": "psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f basedatos/00_crear_base.sql",
+            "command": "psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f basedatos/crear_base.sql",
             "problemMatcher": []
         },
         {
             "label": "PostgreSQL: crear las tablas y cargar los datos de prueba",
             "type": "shell",
-            "command": "psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -v ON_ERROR_STOP=1 -f basedatos/01_creacion.sql; psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -v ON_ERROR_STOP=1 -f basedatos/02_datos_prueba.sql",
+            "command": "psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -v ON_ERROR_STOP=1 -f basedatos/creacion.sql; psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -v ON_ERROR_STOP=1 -f basedatos/datos_prueba.sql",
             "problemMatcher": []
         },
         {
-            "label": "PostgreSQL: ejecutar las consultas de reportes",
+            "label": "PostgreSQL: ejecutar las consultas CRUD",
             "type": "shell",
-            "command": "psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -f basedatos/03_consultas.sql",
+            "command": "psql -h 127.0.0.1 -U postgres -d biblioteca_municipal -f basedatos/consultas.sql",
             "problemMatcher": []
         }
     ]

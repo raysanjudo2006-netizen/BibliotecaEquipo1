@@ -16,8 +16,6 @@ public final class ErroresSQL {
         String estado = e.getSQLState() == null ? "" : e.getSQLState();
         String restriccion = restriccion(e);
         switch (estado) {
-            case "P0001":
-                return new ReglaNegocioException(mensajeServidor(e), e);
             case "23505":
                 return new DatoInvalidoException(mensajeRepetido(restriccion), e);
             case "23514":
