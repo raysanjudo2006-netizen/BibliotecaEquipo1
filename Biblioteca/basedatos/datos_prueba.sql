@@ -25,7 +25,7 @@ INSERT INTO lector (carne_bib, carne_id, nombre, apellidos, direccion, telefono,
 ('L-0045', '01020367890', 'Daniela',    'Fernández Cruz',     'Calle Salvador Cisneros No. 88, Viñales',  '48792207', CURRENT_DATE - 410, 'activo'),
 ('L-0058', '95090212345', 'Yoandry',    'López Suárez',       'Calle Adela Azcuy No. 30, Viñales',        '53214587', CURRENT_DATE - 365, 'activo'),
 ('L-0060', '88122556789', 'Mailén',     'Ramírez Castillo',   'Reparto Las Minas, edificio 4, apto 6',    '52367841', CURRENT_DATE - 300, 'activo'),
-('L-0072', '70060898765', 'Osvaldo',    'Pérez Valdés',       'Calle Rafael Trejo No. 5, Viñales',        '48795512', CURRENT_DATE - 280, 'activo'),
+('L-0072', '70060898765', 'Osvaldo',    'Pérez Valdés',       'Calle Rafael Trejo No. 5, Viñales',        '48795512', CURRENT_DATE - 280, 'suspendido'),
 ('L-0089', '05041943218', 'Lisandra',   'Cabrera Morales',    'Calle Celso Maragoto No. 17, Viñales',     '58743310', CURRENT_DATE - 200, 'activo');
 
 INSERT INTO prestamo (num_prestamo, fecha_prestamo, fecha_real_devolucion, codigo, carne_bib) VALUES
@@ -60,7 +60,5 @@ INSERT INTO usuario (nombre_usuario, hash_contrasena, sal, rol, nombre_completo)
  '30992bd72e61ecd30e790fa6fb3ff5220fc8f5fc6afef60b39a4a0c777b30163',
  'd17876b49523b896787b7fa6ea9452bb',
  'directora', 'Rosa Hernández Martínez');
-
-SELECT fn_suspender_morosos() AS lectores_suspendidos;
 
 COMMIT;

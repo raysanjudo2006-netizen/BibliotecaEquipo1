@@ -26,6 +26,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -169,12 +170,13 @@ public class LectoresPestana extends Tab {
                 nuevo ? "Datos del lector que se inscribe" : "Lector " + existente.getCarneBib()
                         + " — estado: " + existente.getEstado().getEtiqueta(),
                 () -> {
-                    if (inscripcion.getValue() != null && inscripcion.getValue().isAfter(servicio.hoy())) {
+                    LocalDate fechaInscripcion = Formato.valor(inscripcion);
+                    if (fechaInscripcion != null && fechaInscripcion.isAfter(servicio.hoy())) {
                         throw new excepciones.DatoInvalidoException(
                                 "La fecha de inscripción no puede ser posterior a hoy.");
                     }
                     Lector lector = new Lector(carne.getText(), carneId.getText(), nombre.getText(),
-                            apellidos.getText(), direccion.getText(), telefono.getText(), inscripcion.getValue(),
+                            apellidos.getText(), direccion.getText(), telefono.getText(), fechaInscripcion,
                             nuevo ? EstadoLector.ACTIVO : existente.getEstado());
                     if (nuevo) {
                         servicio.registrarLector(lector);

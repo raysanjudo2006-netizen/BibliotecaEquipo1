@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 
 public class InstaladorBD {
     public static final String CARPETA_SCRIPTS = "/sql/";
-    public static final String[] SCRIPTS = {"01_creacion.sql", "02_datos_prueba.sql"};
+    public static final String[] SCRIPTS = {"creacion.sql", "datos_prueba.sql"};
     public static final String[] TABLAS = {"libro", "lector", "prestamo", "usuario"};
 
     private static final Pattern URL = Pattern.compile("jdbc:postgresql://([^:/?]+)(?::(\\d+))?/([^?]+).*");

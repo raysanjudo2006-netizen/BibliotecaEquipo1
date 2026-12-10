@@ -59,14 +59,14 @@ El **Sistema de Préstamos de la Biblioteca Municipal** digitaliza y reemplaza e
 Al ejecutar la aplicación por primera vez, si la base de datos no existe o las credenciales no coinciden, se abrirá automáticamente la ventana **«Conexión con PostgreSQL»**:
 1. Verifique el servidor (`127.0.0.1`), puerto (`5432`), base de datos (`biblioteca_municipal`) y usuario (`postgres`), e introduzca **la contraseña de PostgreSQL de su equipo**.
 2. Pulse **Probar conexión** para validar el acceso al servidor.
-3. Si la base aún no ha sido creada, pulse **Crear la base y cargar los datos de ejemplo** (`InstaladorBD` creará la base y ejecutará `01_creacion.sql` y `02_datos_prueba.sql`).
+3. Si la base aún no ha sido creada, pulse **Crear la base y cargar los datos de ejemplo** (`InstaladorBD` creará la base y ejecutará `creacion.sql` y `datos_prueba.sql`).
 4. Pulse **Guardar y entrar**. La configuración quedará almacenada en `<carpeta del usuario>/.biblioteca-municipal/db.properties`.
 
 #### Opción B: Configuración manual con pgAdmin 4
 1. Conéctese a su servidor PostgreSQL con el usuario `postgres`.
-2. Cree la base de datos `biblioteca_municipal` con codificación `UTF8` (o ejecute `basedatos/00_crear_base.sql` sobre la base `postgres`).
-3. Seleccione `biblioteca_municipal`, abra **Tools → Query Tool** y ejecute en orden `basedatos/01_creacion.sql` y `basedatos/02_datos_prueba.sql`.
-4. *(Opcional)* Puede probar las consultas de reporte (`C1`–`C8`) abriendo `basedatos/03_consultas.sql`.
+2. Cree la base de datos `biblioteca_municipal` con codificación `UTF8` (o ejecute `basedatos/crear_base.sql` sobre la base `postgres`).
+3. Seleccione `biblioteca_municipal`, abra **Tools → Query Tool** y ejecute en orden `basedatos/creacion.sql` y `basedatos/datos_prueba.sql`.
+4. *(Opcional)* Puede probar las consultas CRUD (`C1`–`C8`) abriendo `basedatos/consultas.sql`.
 
 #### Prioridad de archivos de configuración
 El sistema lee los parámetros de conexión en el siguiente orden (el último nivel prevalece):
@@ -86,7 +86,6 @@ La clase de arranque es `vista.Lanzador` (no hereda de `Application`, por lo que
 | **Eclipse** | **File → Import → Maven → Existing Maven Projects** → seleccionar `Biblioteca` → clic derecho en `src/vista/Lanzador.java` → **Run As → Java Application**. |
 | **VS Code** | Abrir la carpeta `Biblioteca` con *Extension Pack for Java* → pulsar **F5** (configuración en `.vscode/launch.json`). |
 | **Terminal (Maven)** | Ejecutar `mvn javafx:run` dentro de la carpeta `Biblioteca`. |
-| **Sin IDE ni internet (Windows)** | Hacer doble clic en `ejecutable/ejecutar.bat` o ejecutar `java -jar ejecutable/biblioteca-municipal.jar` (requiere Java 17+; incluye JavaFX para Windows). |
 
 ---
 
@@ -181,7 +180,7 @@ Para comprobar el flujo completo del enunciado y las validaciones del sistema tr
 - **Mora crítica:** más de 30 días de atraso provoca la suspensión automática del lector.
 
 ### Esquema relacional en PostgreSQL (3FN)
-El modelo físico (`basedatos/01_creacion.sql`) implementa cuatro tablas principales, vistas (`v_prestamo`, `v_libro_disponibilidad`), índices parciales para préstamos activos, restricciones `CHECK`, disparadores y secuencia automática (`prestamo_num_prestamo_seq`, inicializada para que el próximo préstamo sea el `318`):
+El modelo físico (`basedatos/creacion.sql`) implementa cuatro tablas principales con columna `IDENTITY` en `prestamo.num_prestamo` (inicializada para que el próximo préstamo sea el `318`), llaves primarias y foráneas, `UNIQUE`, `NOT NULL`, restricciones `CHECK` e índices parciales para préstamos activos (sin vistas, disparadores ni funciones almacenadas; toda la lógica de negocio y las consultas CRUD se resuelven en Java):
 
 - `libro(codigo PK, titulo, autor, anio_edicion, editorial, categoria, cantidad_ejemplares, activo)`
 - `lector(carne_bib PK, carne_id UNIQUE, nombre, apellidos, direccion, telefono, fecha_inscripcion, estado)`
@@ -226,10 +225,9 @@ BIBLIOTECA_IT=1 mvn test
 │   ├── nbactions.xml            Acciones Run / Debug para NetBeans
 │   ├── .run/                    Configuraciones de ejecución para IntelliJ IDEA
 │   ├── .vscode/                 Configuraciones de depuración y tareas para VS Code
-│   ├── basedatos/               Scripts SQL (00 crear base, 01 tablas, 02 datos, 03 consultas)
+│   ├── basedatos/               Scripts SQL (crear_base.sql, creacion.sql, datos_prueba.sql, consultas.sql)
 │   ├── config/                  Plantilla db.properties.ejemplo
 │   ├── recursos/                Hoja de estilos estilos.css y db.properties por defecto
-│   ├── ejecutable/              JAR autocontenido (biblioteca-municipal.jar) y ejecutar.bat
 │   ├── src/                     47 clases Java organizadas por capas:
 │   │   ├── modelo/              Libro, Lector, Prestamo, Usuario, TablaReporte, enumerados y Validar
 │   │   ├── estructuras/         NodoPrestamo y ListaPrestamos (lista enlazada simple propia)
@@ -238,10 +236,11 @@ BIBLIOTECA_IT=1 mvn test
 │   │   ├── servicio/            BibliotecaServicio, AutenticacionServicio, ReporteServicio y Seguridad
 │   │   └── vista/               Interfaz JavaFX, pestañas, ListaEnlazadaVista, asistente y Lanzador
 │   └── pruebas/                 23 archivos de prueba JUnit 5 (datos, estructuras, modelo, servicio)
-└── Documentación/
-    ├── Informe Completo Biblioteca.pdf   Informe completo de análisis, diseño, BD, código y pruebas
-    ├── Base de Datos/                    Scripts SQL, DER.png, Modelo de Datos Fisico.png y documentación
-    └── Modelo_EA/                        Modelo Enterprise Architect (.eap), scripts .ps1 y casos de prueba
+└── documentación/
+    ├── Informe Completo Biblioteca.docx  Informe completo de análisis, diseño, BD, código y pruebas
+    ├── base_de_datos/                    Documentación Base de Datos.docx (normalización y esquema)
+    ├── diagramas/                        10 diagramas exportados (DER, MFD, físico, consultas, CU, clases y secuencias)
+    └── modelo_ea/                        Modelo Enterprise Architect (Biblioteca_Equipo1.eap) y Casos de prueba préstamos.docx
 ```
 
 ---

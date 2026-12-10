@@ -10,13 +10,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class LibroDAOPostgres implements LibroDAO {
     private static final String SELECT =
             "SELECT codigo, titulo, autor, anio_edicion, editorial, categoria, "
-            + "cantidad_ejemplares, activo, ejemplares_prestados FROM v_libro_disponibilidad ";
+            + "cantidad_ejemplares, activo FROM libro ";
 
     private final ConexionBD conexion;
 
@@ -33,6 +35,10 @@ public class LibroDAOPostgres implements LibroDAO {
             while (rs.next()) {
                 libros.add(leer(rs));
             }
+            Map<String, Integer> prestados = contarPrestadosActivos(c);
+            for (Libro libro : libros) {
+                libro.setEjemplaresPrestados(prestados.getOrDefault(libro.getCodigo(), 0));
+            }
             return libros;
         } catch (SQLException e) {
             throw ErroresSQL.traducir(e, "leer los libros");
@@ -41,11 +47,17 @@ public class LibroDAOPostgres implements LibroDAO {
 
     @Override
     public Optional<Libro> buscar(String codigo) {
+        String cod = Validar.normalizarClave(codigo);
         try (Connection c = conexion.abrir();
              PreparedStatement ps = c.prepareStatement(SELECT + "WHERE codigo = ?")) {
-            ps.setString(1, Validar.normalizarClave(codigo));
+            ps.setString(1, cod);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(leer(rs)) : Optional.empty();
+                if (!rs.next()) {
+                    return Optional.empty();
+                }
+                Libro libro = leer(rs);
+                libro.setEjemplaresPrestados(contarPrestadosActivos(c, cod));
+                return Optional.of(libro);
             }
         } catch (SQLException e) {
             throw ErroresSQL.traducir(e, "buscar el libro");
@@ -107,6 +119,33 @@ public class LibroDAOPostgres implements LibroDAO {
         }
     }
 
+    private static Map<String, Integer> contarPrestadosActivos(Connection c) throws SQLException {
+        Map<String, Integer> conteo = new HashMap<>();
+        String sql = "SELECT codigo FROM prestamo WHERE fecha_real_devolucion IS NULL";
+        try (PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                String codigo = rs.getString("codigo");
+                conteo.put(codigo, conteo.getOrDefault(codigo, 0) + 1);
+            }
+        }
+        return conteo;
+    }
+
+    private static int contarPrestadosActivos(Connection c, String codigo) throws SQLException {
+        int total = 0;
+        String sql = "SELECT num_prestamo FROM prestamo WHERE codigo = ? AND fecha_real_devolucion IS NULL";
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    total++;
+                }
+            }
+        }
+        return total;
+    }
+
     private static Libro leer(ResultSet rs) throws SQLException {
         Libro libro = new Libro(
                 rs.getString("codigo"),
@@ -116,7 +155,6 @@ public class LibroDAOPostgres implements LibroDAO {
                 rs.getString("editorial"),
                 Categoria.desdeTexto(rs.getString("categoria")),
                 rs.getInt("cantidad_ejemplares"));
-        libro.setEjemplaresPrestados(rs.getInt("ejemplares_prestados"));
         libro.setActivo(rs.getBoolean("activo"));
         return libro;
     }

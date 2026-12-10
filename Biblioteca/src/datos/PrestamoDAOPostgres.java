@@ -12,15 +12,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PrestamoDAOPostgres implements PrestamoDAO {
     private static final String SELECT =
-            "SELECT p.num_prestamo, p.carne_bib, p.codigo, p.fecha_prestamo, p.fecha_real_devolucion, "
-            + "li.titulo, le.nombre || ' ' || le.apellidos AS nombre_lector "
-            + "FROM prestamo p "
-            + "JOIN libro li ON li.codigo = p.codigo "
-            + "JOIN lector le ON le.carne_bib = p.carne_bib ";
+            "SELECT num_prestamo, carne_bib, codigo, fecha_prestamo, fecha_real_devolucion "
+            + "FROM prestamo ";
 
     private final ConexionBD conexion;
 
@@ -31,12 +30,14 @@ public class PrestamoDAOPostgres implements PrestamoDAO {
     @Override
     public ListaPrestamos cargarActivos() {
         ListaPrestamos lista = new ListaPrestamos();
-        String sql = SELECT + "WHERE p.fecha_real_devolucion IS NULL ORDER BY p.num_prestamo";
+        String sql = SELECT + "WHERE fecha_real_devolucion IS NULL ORDER BY num_prestamo";
         try (Connection c = conexion.abrir();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
+            Map<String, String> titulos = cargarTitulosLibros(c);
+            Map<String, String> lectores = cargarNombresLectores(c);
             while (rs.next()) {
-                lista.insertarFinal(leer(rs));
+                lista.insertarFinal(leer(rs, titulos, lectores));
             }
             return lista;
         } catch (SQLException e) {
@@ -82,12 +83,15 @@ public class PrestamoDAOPostgres implements PrestamoDAO {
     @Override
     public List<Prestamo> historialDeLector(String carneBib) {
         List<Prestamo> historial = new ArrayList<>();
+        String carne = Validar.normalizarClave(carneBib);
         try (Connection c = conexion.abrir();
-             PreparedStatement ps = c.prepareStatement(SELECT + "WHERE p.carne_bib = ? ORDER BY p.num_prestamo DESC")) {
-            ps.setString(1, Validar.normalizarClave(carneBib));
+             PreparedStatement ps = c.prepareStatement(SELECT + "WHERE carne_bib = ? ORDER BY num_prestamo DESC")) {
+            ps.setString(1, carne);
+            Map<String, String> titulos = cargarTitulosLibros(c);
+            Map<String, String> lectores = cargarNombresLectores(c);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    historial.add(leer(rs));
+                    historial.add(leer(rs, titulos, lectores));
                 }
             }
             return historial;
@@ -96,16 +100,44 @@ public class PrestamoDAOPostgres implements PrestamoDAO {
         }
     }
 
-    private static Prestamo leer(ResultSet rs) throws SQLException {
+    private static Map<String, String> cargarTitulosLibros(Connection c) throws SQLException {
+        Map<String, String> titulos = new HashMap<>();
+        String sql = "SELECT codigo, titulo FROM libro";
+        try (PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                titulos.put(rs.getString("codigo"), rs.getString("titulo"));
+            }
+        }
+        return titulos;
+    }
+
+    private static Map<String, String> cargarNombresLectores(Connection c) throws SQLException {
+        Map<String, String> nombres = new HashMap<>();
+        String sql = "SELECT carne_bib, nombre, apellidos FROM lector";
+        try (PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                nombres.put(rs.getString("carne_bib"),
+                        rs.getString("nombre") + " " + rs.getString("apellidos"));
+            }
+        }
+        return nombres;
+    }
+
+    private static Prestamo leer(ResultSet rs, Map<String, String> titulos, Map<String, String> lectores)
+            throws SQLException {
         Date devolucion = rs.getDate("fecha_real_devolucion");
+        String codigo = rs.getString("codigo");
+        String carne = rs.getString("carne_bib");
         Prestamo p = new Prestamo(
                 rs.getInt("num_prestamo"),
-                rs.getString("carne_bib"),
-                rs.getString("codigo"),
+                carne,
+                codigo,
                 rs.getDate("fecha_prestamo").toLocalDate(),
                 devolucion == null ? null : devolucion.toLocalDate());
-        p.setTituloLibro(rs.getString("titulo"));
-        p.setNombreLector(rs.getString("nombre_lector"));
+        p.setTituloLibro(titulos.getOrDefault(codigo, ""));
+        p.setNombreLector(lectores.getOrDefault(carne, ""));
         return p;
     }
 }

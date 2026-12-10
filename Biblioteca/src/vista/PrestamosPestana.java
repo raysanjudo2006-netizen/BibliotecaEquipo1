@@ -207,7 +207,13 @@ public class PrestamosPestana extends Tab {
     }
 
     private void consultarAtrasados() {
-        LocalDate fecha = fechaAtrasados.getValue();
+        LocalDate fecha;
+        try {
+            fecha = Formato.valor(fechaAtrasados);
+        } catch (RuntimeException e) {
+            Dialogos.mostrarError(e);
+            return;
+        }
         Dialogos.ejecutar(() -> servicio.prestamosAtrasados(fecha)).ifPresent(r -> {
             consultaActual = r;
             descripcionConsulta = "Préstamos atrasados al " + Formato.fecha(fecha);

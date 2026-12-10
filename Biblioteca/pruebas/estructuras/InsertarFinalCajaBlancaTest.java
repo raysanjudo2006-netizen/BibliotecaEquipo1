@@ -11,7 +11,6 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Caja blanca de ListaPrestamos.insertarFinal(): V(G) = 5, un caso por camino básico")
 @TestMethodOrder(MethodOrderer.DisplayName.class)

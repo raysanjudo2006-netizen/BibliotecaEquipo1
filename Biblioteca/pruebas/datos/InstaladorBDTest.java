@@ -75,10 +75,10 @@ class InstaladorBDTest {
     @DisplayName("Scripts SQL dentro del programa")
     class Scripts {
         @Test
-        @DisplayName("01_creacion.sql y 02_datos_prueba.sql están en el classpath y no tienen comandos de psql")
+        @DisplayName("creacion.sql y datos_prueba.sql están en el classpath y no tienen comandos de psql")
         void existenSinComandos() {
-            String creacion = InstaladorBD.leerScript("01_creacion.sql");
-            String datos = InstaladorBD.leerScript("02_datos_prueba.sql");
+            String creacion = InstaladorBD.leerScript("creacion.sql");
+            String datos = InstaladorBD.leerScript("datos_prueba.sql");
             assertTrue(creacion.contains("CREATE TABLE prestamo"));
             assertTrue(datos.contains("INSERT INTO prestamo"));
             for (String texto : new String[]{creacion, datos}) {

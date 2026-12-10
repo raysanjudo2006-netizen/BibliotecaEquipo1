@@ -15,7 +15,6 @@ import java.time.Clock;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Casos de prueba funcionales del CU-05 Consultar lectores morosos (con PostgreSQL, BIBLIOTECA_IT=1)")
 @TestMethodOrder(MethodOrderer.DisplayName.class)
@@ -26,7 +25,7 @@ class CasosPruebaLectoresMorososTest {
     @BeforeAll
     static void preparar() {
         Assumptions.assumeTrue("1".equals(System.getenv("BIBLIOTECA_IT")),
-                "Casos del CU10 desactivados: defina BIBLIOTECA_IT=1 para ejecutarlos con PostgreSQL.");
+                "Casos del CU-05 desactivados: defina BIBLIOTECA_IT=1 para ejecutarlos con PostgreSQL.");
         ConexionBD conexion = ConexionBD.desdeConfiguracion();
         InstaladorBD.desde(conexion).cargarScripts(null);
         reportes = new ReporteServicio(new ReporteDAOPostgres(conexion), Clock.systemDefaultZone());

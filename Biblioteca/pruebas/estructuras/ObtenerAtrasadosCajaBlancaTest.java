@@ -1,6 +1,5 @@
 package estructuras;
 
-import excepciones.DatoInvalidoException;
 import modelo.Prestamo;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.TestMethodOrder;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Caja blanca de ListaPrestamos.obtenerAtrasados(): V(G) = 3, un caso por camino básico")

@@ -1,18 +1,12 @@
 package servicio;
 
 import estructuras.ListaPrestamos;
-import excepciones.AccesoDatosException;
 import excepciones.DatoInvalidoException;
 import excepciones.ElementoNoEncontradoException;
 import excepciones.ReglaNegocioException;
-import modelo.Categoria;
 import modelo.EstadoLector;
 import modelo.Lector;
-import modelo.Libro;
 import modelo.Prestamo;
-import modelo.Rol;
-import modelo.Usuario;
-import modelo.Validar;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer;
@@ -20,14 +14,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.function.Executable;
 
-import java.time.Clock;
 import java.util.Arrays;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

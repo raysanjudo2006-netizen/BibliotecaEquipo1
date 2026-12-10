@@ -26,7 +26,7 @@ class CasosPruebaReportesPrestamosTest {
     @BeforeAll
     static void preparar() {
         Assumptions.assumeTrue("1".equals(System.getenv("BIBLIOTECA_IT")),
-                "Casos del CU10 desactivados: defina BIBLIOTECA_IT=1 para ejecutarlos con PostgreSQL.");
+                "Casos del CU-04 desactivados: defina BIBLIOTECA_IT=1 para ejecutarlos con PostgreSQL.");
         ConexionBD conexion = ConexionBD.desdeConfiguracion();
         InstaladorBD.desde(conexion).cargarScripts(null);
         reportes = new ReporteServicio(new ReporteDAOPostgres(conexion), Clock.systemDefaultZone());

@@ -29,7 +29,7 @@ class SeguridadTest {
     @Test
     @DisplayName("el resumen de biblio2026 coincide con el del script de datos de prueba")
     void coincideConElScript() throws Exception {
-        String script = Files.readString(Path.of("basedatos", "02_datos_prueba.sql"), StandardCharsets.UTF_8);
+        String script = Files.readString(Path.of("basedatos", "datos_prueba.sql"), StandardCharsets.UTF_8);
         Matcher m = Pattern.compile("\\('bibliotecaria',\\s*'([0-9a-f]{64})',\\s*'([0-9a-f]+)'").matcher(script);
         assertTrue(m.find(), "No se encontró el usuario bibliotecaria en el script");
         assertEquals(m.group(1), Seguridad.resumen(m.group(2), "biblio2026"));

@@ -66,7 +66,7 @@ public class ReportesPestana extends Tab {
         if (t == null) {
             return;
         }
-        Dialogos.ejecutar(() -> servicio.generar(t, fecha.getValue())).ifPresent(this::mostrar);
+        Dialogos.ejecutar(() -> servicio.generar(t, Formato.valor(fecha))).ifPresent(this::mostrar);
     }
 
     private void mostrar(TablaReporte reporte) {

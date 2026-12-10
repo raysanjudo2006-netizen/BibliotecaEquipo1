@@ -117,14 +117,14 @@ class IntegracionPostgresTest {
     }
 
     @Test
-    @DisplayName("el trigger rechaza un libro de consulta sin gastar el número 318")
-    void triggerNoGastaNumero() {
-        PrestamoDAO dao = new PrestamoDAOPostgres(conexion);
+    @DisplayName("el servicio rechaza un libro de consulta o lector suspendido sin gastar el número 318")
+    void servicioNoGastaNumero() {
+        BibliotecaServicio s = servicio();
         assertThrows(ReglaNegocioException.class,
-                () -> dao.insertar("L-0045", "CON-001", java.time.LocalDate.now()));
+                () -> s.registrarPrestamo("L-0045", "CON-001"));
         assertThrows(ReglaNegocioException.class,
-                () -> dao.insertar("L-0072", "LIT-205", java.time.LocalDate.now()));
-        assertEquals(318, dao.insertar("L-0045", "LIT-112", java.time.LocalDate.now()));
+                () -> s.registrarPrestamo("L-0072", "LIT-205"));
+        assertEquals(318, s.registrarPrestamo("L-0045", "LIT-112").getNumero());
     }
 
     @Test
