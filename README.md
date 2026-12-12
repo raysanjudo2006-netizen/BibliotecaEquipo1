@@ -96,7 +96,7 @@ Al abrir la aplicación aparecerá la pantalla de inicio de sesión. Ingrese uno
 
 | Usuario | Contraseña | Rol | Módulos disponibles |
 |---|---|---|---|
-| `bibliotecaria` | `biblio2026` | **Bibliotecaria** | Libros, Lectores, Préstamos y Reportes |
+| `bibliotecaria` | `biblio2026` | **Bibliotecaria** | Libros, Lectores y Préstamos |
 | `directora` | `directora2026` | **Directora** | Solo Reportes (consulta) |
 
 Al iniciar como **Bibliotecaria**, la aplicación reconstruye la lista enlazada de préstamos activos desde PostgreSQL y ejecuta una revisión automática de mora: si algún lector tiene préstamos con **más de 30 días de atraso**, lo suspende automáticamente y lo notifica en la barra inferior de estado.
@@ -133,7 +133,7 @@ Esta es la pantalla principal de operación diaria. Se divide en el panel superi
 ### Paso 3: Administrar el catálogo (pestaña `Libros`)
 - **Buscar:** escriba en la barra superior para filtrar en tiempo real por código, título, autor, editorial o categoría.
 - **Registrar un libro:** pulse **Nuevo libro**, complete código (`AAA-000`), título, autor, año de edición (`1450`–`2100`), editorial, categoría (`literatura`, `ciencia`, `historia`, `infantil` o `consulta`) y cantidad de ejemplares.
-- **Modificar o dar de baja:** seleccione una fila de la tabla y pulse **Modificar** para actualizar datos/existencias, o **Dar de baja** para desactivarlo lógicamente sin perder el historial de préstamos. Use **Actualizar** para recargar la tabla desde la base de datos.
+- **Modificar o dar de baja:** seleccione una fila de la tabla y pulse **Modificar** para actualizar datos/existencias, o **Dar de baja** para desactivarlo lógicamente sin perder el historial de préstamos.
 
 ---
 
@@ -146,7 +146,7 @@ Esta es la pantalla principal de operación diaria. Se divide en el panel superi
 ---
 
 ### Paso 5: Generar reportes (pestaña `Reportes`)
-Disponible tanto para la **Bibliotecaria** como para la **Directora**:
+Disponible exclusivamente para la **Directora**:
 1. Seleccione el reporte en el desplegable **Reporte**:
    - *Préstamos atrasados*
    - *Lectores morosos*
@@ -154,8 +154,7 @@ Disponible tanto para la **Bibliotecaria** como para la **Directora**:
    - *Libros disponibles para préstamo a domicilio*
    - *Los 5 libros más prestados*
    - *Préstamos por categoría y estado*
-2. Si el reporte depende de una fecha de corte (atrasados, morosos o por categoría), ajuste el selector **Fecha**.
-3. Pulse **Generar reporte** para visualizar los resultados en la tabla y el resumen cuantitativo.
+2. El reporte se genera automáticamente al seleccionarlo (tomando la fecha de hoy para los cálculos de atraso y estado) y muestra los resultados en la tabla y el resumen cuantitativo.
 
 ---
 
@@ -180,7 +179,7 @@ Para comprobar el flujo completo del enunciado y las validaciones del sistema tr
 - **Mora crítica:** más de 30 días de atraso provoca la suspensión automática del lector.
 
 ### Esquema relacional en PostgreSQL (3FN)
-El modelo físico (`basedatos/creacion.sql`) implementa cuatro tablas principales con columna `IDENTITY` en `prestamo.num_prestamo` (inicializada para que el próximo préstamo sea el `318`), llaves primarias y foráneas, `UNIQUE`, `NOT NULL`, restricciones `CHECK` e índices parciales para préstamos activos (sin vistas, disparadores ni funciones almacenadas; toda la lógica de negocio y las consultas CRUD se resuelven en Java):
+El modelo físico (`basedatos/creacion.sql`) implementa cuatro tablas principales con columna `IDENTITY` en `prestamo.num_prestamo` (inicializada para que el próximo préstamo sea el `318`), llaves primarias y foráneas, `UNIQUE`, `NOT NULL` y restricciones `CHECK` (sin vistas, disparadores ni funciones almacenadas; toda la lógica de negocio y las consultas CRUD se resuelven en Java):
 
 - `libro(codigo PK, titulo, autor, anio_edicion, editorial, categoria, cantidad_ejemplares, activo)`
 - `lector(carne_bib PK, carne_id UNIQUE, nombre, apellidos, direccion, telefono, fecha_inscripcion, estado)`

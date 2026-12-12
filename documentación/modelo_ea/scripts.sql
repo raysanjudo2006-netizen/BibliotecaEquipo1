@@ -145,20 +145,6 @@ ALTER TABLE prestamo ADD CONSTRAINT ck_prestamo_fechas
 	CHECK (fecha_real_devolucion IS NULL OR fecha_real_devolucion >= fecha_prestamo)
 ;
 
-CREATE INDEX ix_prestamo_activo_lector ON prestamo (carne_bib ASC)
-	WHERE fecha_real_devolucion IS NULL
-;
-
-CREATE INDEX ix_prestamo_activo_libro ON prestamo (codigo ASC)
-	WHERE fecha_real_devolucion IS NULL
-;
-
-CREATE INDEX ix_prestamo_lector ON prestamo (carne_bib ASC)
-;
-
-CREATE INDEX ix_prestamo_libro ON prestamo (codigo ASC)
-;
-
 ALTER TABLE usuario ADD CONSTRAINT pk_usuario
 	PRIMARY KEY (id_usuario)
 ;

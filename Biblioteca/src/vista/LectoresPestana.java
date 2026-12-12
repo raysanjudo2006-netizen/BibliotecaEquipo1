@@ -65,12 +65,10 @@ public class LectoresPestana extends Tab {
         reactivar.setOnAction(e -> seleccionado().ifPresent(this::reactivar));
         Button historial = new Button("Ver historial");
         historial.setOnAction(e -> seleccionado().ifPresent(this::verHistorial));
-        Button actualizar = new Button("Actualizar");
-        actualizar.setOnAction(e -> recargar());
 
         Region espacio = new Region();
         HBox.setHgrow(espacio, Priority.ALWAYS);
-        HBox barra = new HBox(8, buscador, espacio, nuevo, modificar, suspender, reactivar, historial, actualizar);
+        HBox barra = new HBox(8, buscador, espacio, nuevo, modificar, suspender, reactivar, historial);
         barra.setAlignment(Pos.CENTER_LEFT);
 
         armarTabla();

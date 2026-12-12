@@ -40,7 +40,6 @@ public class VentanaPrincipal {
             pestanas.getTabs().add(new LectoresPestana(biblioteca, this::avisar));
             PrestamosPestana prestamos = new PrestamosPestana(biblioteca, this::avisar);
             pestanas.getTabs().add(prestamos);
-            pestanas.getTabs().add(new ReportesPestana(reportes));
             pestanas.getSelectionModel().select(prestamos);
             prestamos.setOnSelectionChanged(e -> {
                 if (prestamos.isSelected()) {

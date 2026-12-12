@@ -8,10 +8,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
-import javafx.css.PseudoClass;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
@@ -27,15 +25,12 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 public class LibrosPestana extends Tab {
-    private static final PseudoClass DE_BAJA = PseudoClass.getPseudoClass("de-baja");
-
     private final BibliotecaServicio servicio;
     private final Consumer<String> estado;
     private final ObservableList<Libro> libros = FXCollections.observableArrayList();
     private final FilteredList<Libro> filtrados = new FilteredList<>(libros);
     private final TableView<Libro> tabla = new TableView<>();
     private final TextField buscador = new TextField();
-    private final CheckBox verBajas = new CheckBox("Mostrar los dados de baja");
     private final Label contador = new Label();
 
     public LibrosPestana(BibliotecaServicio servicio, Consumer<String> estado) {
@@ -46,7 +41,6 @@ public class LibrosPestana extends Tab {
 
         buscador.setPromptText("Buscar por código, título, autor, editorial o categoría…");
         buscador.textProperty().addListener((o, a, b) -> filtrar());
-        verBajas.selectedProperty().addListener((o, a, b) -> filtrar());
         HBox.setHgrow(buscador, Priority.ALWAYS);
 
         Button nuevo = new Button("Nuevo libro");
@@ -57,12 +51,10 @@ public class LibrosPestana extends Tab {
         Button baja = new Button("Dar de baja");
         baja.getStyleClass().add("boton-peligro");
         baja.setOnAction(e -> seleccionado().ifPresent(this::darDeBaja));
-        Button actualizar = new Button("Actualizar");
-        actualizar.setOnAction(e -> recargar());
 
         Region espacio = new Region();
         HBox.setHgrow(espacio, Priority.ALWAYS);
-        HBox barra = new HBox(8, buscador, verBajas, espacio, nuevo, modificar, baja, actualizar);
+        HBox barra = new HBox(8, buscador, espacio, nuevo, modificar, baja);
         barra.setAlignment(Pos.CENTER_LEFT);
 
         armarTabla();
@@ -96,13 +88,7 @@ public class LibrosPestana extends Tab {
         ordenados.comparatorProperty().bind(tabla.comparatorProperty());
         tabla.setItems(ordenados);
         tabla.setRowFactory(t -> {
-            TableRow<Libro> fila = new TableRow<>() {
-                @Override
-                protected void updateItem(Libro l, boolean vacio) {
-                    super.updateItem(l, vacio);
-                    pseudoClassStateChanged(DE_BAJA, !vacio && l != null && !l.isActivo());
-                }
-            };
+            TableRow<Libro> fila = new TableRow<>();
             fila.setOnMouseClicked(e -> {
                 if (e.getClickCount() == 2 && !fila.isEmpty()) {
                     abrirFormulario(fila.getItem());
@@ -136,13 +122,12 @@ public class LibrosPestana extends Tab {
 
     private void filtrar() {
         String texto = buscador.getText() == null ? "" : buscador.getText().trim().toLowerCase(Locale.ROOT);
-        filtrados.setPredicate(l -> (verBajas.isSelected() || l.isActivo())
+        filtrados.setPredicate(l -> l.isActivo()
                 && (texto.isEmpty()
                 || (l.getCodigo() + " " + l.getTitulo() + " " + l.getAutor() + " " + l.getEditorial() + " "
                 + l.getCategoria().getEtiqueta()).toLowerCase(Locale.ROOT).contains(texto)));
         long activos = libros.stream().filter(Libro::isActivo).count();
-        contador.setText("Mostrando " + filtrados.size() + " de " + libros.size() + " libros ("
-                + activos + " en el fondo, " + (libros.size() - activos) + " dados de baja).");
+        contador.setText("Mostrando " + filtrados.size() + " de " + activos + " libros en el fondo.");
     }
 
     private void abrirFormulario(Libro existente) {
