@@ -50,7 +50,7 @@ INSERT INTO prestamo (num_prestamo, fecha_prestamo, fecha_real_devolucion, codig
 (316, CURRENT_DATE -  2, NULL, 'INF-019', 'L-0012'),
 (317, CURRENT_DATE -  1, NULL, 'HIS-033', 'L-0012');
 
-SELECT setval(pg_get_serial_sequence('prestamo', 'num_prestamo'), 317, true);
+ALTER TABLE prestamo ALTER COLUMN num_prestamo RESTART WITH 318;
 
 INSERT INTO usuario (nombre_usuario, hash_contrasena, sal, rol, nombre_completo) VALUES
 ('bibliotecaria',
