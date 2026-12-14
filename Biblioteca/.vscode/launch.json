@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "AppBiblioteca",
+            "request": "launch",
+            "mainClass": "vista.AppBiblioteca",
+            "projectName": "com.equipo1-biblioteca-municipal"
+        },
+        {
+            "type": "java",
             "name": "Biblioteca Municipal (F5)",
             "request": "launch",
             "mainClass": "vista.Lanzador",
