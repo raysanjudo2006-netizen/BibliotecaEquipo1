@@ -1,0 +1,208 @@
+.root {
+    -verde: #0b6b3a;
+    -verde-oscuro: #08502b;
+    -verde-claro: #e6f2eb;
+    -rojo: #b3261e;
+    -rojo-claro: #fbe9e7;
+    -gris-fondo: #f4f6f5;
+    -gris-borde: #d5dbd8;
+    -texto: #1f2a24;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #fafbfa;
+    -fx-accent: -verde;
+    -fx-focus-color: -verde;
+    -fx-faint-focus-color: #0b6b3a22;
+    -fx-background-color: -gris-fondo;
+    -fx-text-fill: -texto;
+}
+
+.barra-superior {
+    -fx-background-color: -verde;
+    -fx-padding: 10 18 10 18;
+    -fx-spacing: 14;
+    -fx-alignment: center-left;
+}
+.barra-superior .titulo-app {
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+.barra-superior .subtitulo-app,
+.barra-superior .usuario {
+    -fx-text-fill: #d9eee2;
+}
+.barra-superior .button {
+    -fx-background-color: transparent;
+    -fx-border-color: #ffffffaa;
+    -fx-border-radius: 4;
+    -fx-text-fill: white;
+}
+.barra-superior .button:hover {
+    -fx-background-color: #ffffff22;
+}
+
+.barra-estado {
+    -fx-background-color: white;
+    -fx-border-color: -gris-borde transparent transparent transparent;
+    -fx-padding: 5 14 5 14;
+}
+.barra-estado .label {
+    -fx-text-fill: #4b5852;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-padding: 6 18 6 18;
+    -fx-background-color: #dfe6e2;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: -verde transparent transparent transparent;
+    -fx-border-width: 3 0 0 0;
+}
+.tab .tab-label {
+    -fx-font-size: 14px;
+}
+.tab:selected .tab-label {
+    -fx-text-fill: -verde;
+    -fx-font-weight: bold;
+}
+.contenido-pestana {
+    -fx-background-color: white;
+    -fx-padding: 14;
+    -fx-spacing: 10;
+}
+
+.button {
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.boton-principal {
+    -fx-background-color: -verde;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.boton-principal:hover {
+    -fx-background-color: -verde-oscuro;
+}
+.boton-peligro {
+    -fx-background-color: white;
+    -fx-border-color: -rojo;
+    -fx-border-radius: 4;
+    -fx-text-fill: -rojo;
+}
+.boton-peligro:hover {
+    -fx-background-color: -rojo-claro;
+}
+
+.titulo-seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -verde;
+}
+.ayuda {
+    -fx-text-fill: #6b7a72;
+    -fx-font-size: 12px;
+}
+.panel-tarjeta {
+    -fx-background-color: white;
+    -fx-border-color: -gris-borde;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+}
+.panel-izquierdo {
+    -fx-background-color: -gris-fondo;
+    -fx-padding: 12;
+    -fx-spacing: 12;
+}
+.error-formulario {
+    -fx-text-fill: -rojo;
+    -fx-font-weight: bold;
+}
+.estado-correcto {
+    -fx-text-fill: -verde;
+    -fx-font-weight: bold;
+}
+.aviso-conexion {
+    -fx-background-color: -rojo-claro;
+    -fx-text-fill: -rojo;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+}
+.contador {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -verde;
+}
+
+.table-view {
+    -fx-border-color: -gris-borde;
+}
+.table-view .column-header {
+    -fx-background-color: -verde;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-view .column-header-background .filler {
+    -fx-background-color: -verde;
+}
+.table-row-cell:odd {
+    -fx-background-color: #f7faf8;
+}
+.table-row-cell:selected {
+    -fx-background-color: #cfe6d8;
+}
+.table-row-cell:selected .text {
+    -fx-fill: -texto;
+}
+.table-row-cell:atrasado .text,
+.table-row-cell:suspendido .text {
+    -fx-fill: -rojo;
+}
+.table-row-cell:de-baja .text {
+    -fx-fill: #9aa49f;
+    -fx-strikethrough: true;
+}
+
+.fondo-login {
+    -fx-background-color: linear-gradient(to bottom right, #0b6b3a, #08502b);
+}
+.tarjeta-login {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 30 34 30 34;
+    -fx-spacing: 12;
+    -fx-effect: dropshadow(gaussian, #00000055, 24, 0.2, 0, 6);
+}
+.tarjeta-login .titulo-login {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -verde;
+}
+.tarjeta-login .text-field,
+.tarjeta-login .password-field {
+    -fx-pref-height: 34px;
+}
+.tarjeta-login .boton-principal {
+    -fx-pref-height: 36px;
+    -fx-font-size: 14px;
+}
+
+.marco-lista {
+    -fx-background-color: white;
+    -fx-border-color: -gris-borde;
+    -fx-border-radius: 6;
+}
+.leyenda-color {
+    -fx-min-width: 14;
+    -fx-min-height: 14;
+    -fx-max-width: 14;
+    -fx-max-height: 14;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-border-width: 2;
+}
