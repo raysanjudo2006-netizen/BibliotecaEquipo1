@@ -1,8 +1,9 @@
 SET client_min_messages = warning;
 
-BEGIN;
-
-TRUNCATE prestamo, lector, libro, usuario RESTART IDENTITY;
+DELETE FROM prestamo;
+DELETE FROM lector;
+DELETE FROM libro;
+DELETE FROM usuario;
 
 INSERT INTO libro (codigo, titulo, autor, anio_edicion, editorial, categoria, cantidad_ejemplares) VALUES
 ('LIT-112', 'Cecilia Valdés',                       'Cirilo Villaverde',              2014, 'Letras Cubanas',                 'literatura', 3),
@@ -60,5 +61,3 @@ INSERT INTO usuario (nombre_usuario, hash_contrasena, sal, rol, nombre_completo)
  '30992bd72e61ecd30e790fa6fb3ff5220fc8f5fc6afef60b39a4a0c777b30163',
  'd17876b49523b896787b7fa6ea9452bb',
  'directora', 'Rosa Hernández Martínez');
-
-COMMIT;
